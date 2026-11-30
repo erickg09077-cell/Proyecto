@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados y Aplicaciones | SAT Machala SUKITO</title>
+  <meta name="description" content="Resultados de pruebas, soluciones aplicadas, escenarios de uso y video demostrativo de SAT Machala SUKITO.">
+  <meta property="og:title" content="Resultados y Aplicaciones | SAT Machala SUKITO">
+  <meta property="og:description" content="Validación del prototipo, aplicaciones reales y mejoras futuras.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="Logotipo de SUKITO Tecnologic" class="brand-logo" loading="lazy">
+        <span>SUKITO Tecnologic <small>SAT Machala SUKITO</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="producto.html">Producto</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="simulacion.html">Simulación</a></li>
+          <li><a href="monitoreo.html">Monitoreo</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="codigo.html">Código</a></li>
+          <li><a href="resultados.html" class="active">Resultados</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Validación y Proyección</span>
+        <h1>Resultados y aplicaciones</h1>
+        <p>Evaluación del desempeño del prototipo durante las pruebas controladas y escenarios donde puede implementarse.</p>
+      </div>
+    </section>
+
+    <!-- Resultados de pruebas (sin cifras inventadas) -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Resultados de las pruebas</h2>
+        <p class="section-subtitle reveal">Métricas obtenidas durante la etapa de validación física del prototipo.</p>
+        <div class="grid grid-4">
+          <article class="metric-card reveal">
+            <p class="metric-label">Precisión del sensor ultrasónico</p>
+            <p class="metric-value">[COMPLETAR]</p>
+          </article>
+          <article class="metric-card reveal">
+            <p class="metric-label">Tiempo de respuesta de alerta</p>
+            <p class="metric-value">[COMPLETAR]</p>
+          </article>
+          <article class="metric-card reveal">
+            <p class="metric-label">Autonomía con batería 18650</p>
+            <p class="metric-value">[COMPLETAR]</p>
+          </article>
+          <article class="metric-card reveal">
+            <p class="metric-label">Latencia de envío a Firebase</p>
+            <p class="metric-value">[COMPLETAR]</p>
+          </article>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:2rem;">
+          <article class="card reveal">
+            <h3>Problemas encontrados y soluciones</h3>
+            <ul>
+              <li><strong>Fluctuaciones en el voltaje de alimentación:</strong> se estabilizó la salida utilizando el módulo elevador de voltaje (step-up) para evitar reinicios del ESP32 al encender la bomba.</li>
+              <li><strong>Ruido en lecturas del sensor ultrasónico:</strong> se ajustó la calibración y el filtrado de lecturas en el código para evitar falsas alarmas por salpicaduras.</li>
+              <li><strong>Sedimentos en el agua captada:</strong> se incorporó un filtro previo en el depósito para proteger el rotor de la bomba de agua.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3>Mejoras futuras</h3>
+            <ul>
+              <li>Notificaciones automáticas por Telegram o SMS en caso de nivel de peligro.</li>
+              <li>Encapsulado hermético con protección IP65 para instalación permanente a la intemperie.</li>
+              <li>Integración de múltiples nodos a lo largo del canal de Machala en un mapa interactivo.</li>
+              <li>Conectividad LoRa o GSM para zonas sin cobertura WiFi.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aplicaciones -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal">Aplicaciones del sistema</h2>
+        <div class="grid grid-3" style="margin-top:1.5rem;">
+          <article class="card reveal">
+            <h3>Canales urbanos</h3>
+            <p>Monitoreo continuo en canales de drenaje y alcantarillado pluvial de Machala para anticipar desbordamientos en temporada invernal.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Zonas agrícolas</h3>
+            <p>Aprovechamiento de agua filtrada y riego automatizado en fincas y huertos, optimizando el consumo hídrico según la humedad del suelo.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Comunidades ribereñas</h3>
+            <p>Alertas tempranas sonoras, visuales y en la nube para sectores vulnerables cercanos a esteros y ríos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video demostrativo -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Video demostrativo</h2>
+        <p class="section-subtitle reveal">Demostración del funcionamiento completo de SAT Machala SUKITO.</p>
+        <div class="embed-box reveal">
+          <!-- PEGAR ENLACE AQUÍ: video de YouTube (reemplaza about:blank en el atributo src) -->
+          <iframe src="about:blank" title="Video demostrativo de SAT Machala SUKITO" loading="lazy" allowfullscreen></iframe>
+          <div class="embed-placeholder">
+            <strong style="color:var(--text-primary);margin-bottom:0.4rem;">Video de YouTube pendiente de enlace</strong>
+            <p style="font-size:0.88rem;max-width:460px;">Pega la URL <code>https://www.youtube.com/embed/ID_DEL_VIDEO</code> en el <code>&lt;iframe&gt;</code> y elimina este bloque <code>.embed-placeholder</code>.</p>
+          </div>
+        </div>
+        <div class="btn-group reveal">
+          <!-- PEGAR ENLACE AQUÍ: video de YouTube -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ver video en YouTube</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/logo.png" alt="Logo SUKITO Tecnologic" class="footer-logo-img" loading="lazy">
+            <strong>SUKITO Tecnologic</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="simulacion.html">Simulación</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="proceso.html">Proceso</a></li>
+            <li><a href="codigo.html">Código</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Ubicación</strong>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Machala, El Oro, Ecuador</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUKITO Tecnologic. Todos los derechos reservados.</span>
+        <span>SAT Machala SUKITO — Sistema de Alerta Temprana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

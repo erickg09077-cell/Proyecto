@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAT Machala SUKITO | SUKITO Tecnologic</title>
+  <meta name="description" content="SAT Machala SUKITO: Sistema de Alerta Temprana autosustentable con ESP32, energía solar y riego inteligente para el monitoreo del canal de Machala.">
+  <meta property="og:title" content="SAT Machala SUKITO | SUKITO Tecnologic">
+  <meta property="og:description" content="SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/prototipo-1.jpg">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="Logotipo de SUKITO Tecnologic" class="brand-logo" loading="lazy">
+        <span>SUKITO Tecnologic <small>SAT Machala SUKITO</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="producto.html">Producto</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="simulacion.html">Simulación</a></li>
+          <li><a href="monitoreo.html">Monitoreo</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="codigo.html">Código</a></li>
+          <li><a href="resultados.html">Resultados</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <img src="assets/img/logo.png" alt="Emblema de SUKITO Tecnologic" class="hero-logo" loading="lazy">
+          <span class="hero-badge">Sistema de Alerta Temprana • Machala, Ecuador</span>
+          <h1>SAT Machala SUKITO</h1>
+          <p class="hero-slogan">"SUKITO vigila, Machala tranquila."</p>
+          <p class="hero-sub">Energía del sol, el agua bajo control. Monitoreo continuo del canal de Machala basado en ESP32, alimentación fotovoltaica autónoma y aprovechamiento hídrico para riego automatizado.</p>
+          <div class="btn-group">
+            <a href="producto.html" class="btn btn-primary">Conoce el producto</a>
+            <a href="monitoreo.html" class="btn btn-secondary">Ver datos en vivo</a>
+          </div>
+        </div>
+        <div class="hero-media reveal">
+          <img src="assets/img/prototipo-1.jpg" alt="Prototipo terminado de SAT Machala SUKITO" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilares principales -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal">Tres subsistemas integrados</h2>
+        <p class="section-subtitle reveal">Diseñado para operar sin red eléctrica, emitir alertas oportunas y reutilizar el recurso hídrico de forma eficiente.</p>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h3>Alerta temprana</h3>
+            <p>Un sensor ultrasónico mide sin contacto la altura del agua en el canal. Ante niveles críticos, el ESP32 activa un zumbador, actualiza la pantalla LED local y envía los datos por WiFi a la nube.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+            <h3>Energía solar</h3>
+            <p>Un panel fotovoltaico recarga una batería de litio 18650 mediante un módulo con entrada USB tipo C. Un elevador de voltaje (step-up) estabiliza la alimentación para operar con autonomía total.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Riego inteligente</h3>
+            <p>El agua captada se filtra y almacena en un depósito. Cuando el sensor de humedad del suelo detecta sequedad, el ESP32 acciona un relé que enciende la bomba para regar de forma controlada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/logo.png" alt="Logo SUKITO Tecnologic" class="footer-logo-img" loading="lazy">
+            <strong>SUKITO Tecnologic</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="simulacion.html">Simulación</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="proceso.html">Proceso</a></li>
+            <li><a href="codigo.html">Código</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Ubicación</strong>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Machala, El Oro, Ecuador</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUKITO Tecnologic. Todos los derechos reservados.</span>
+        <span>SAT Machala SUKITO — Sistema de Alerta Temprana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Nosotros | SUKITO Tecnologic</title>
+  <meta name="description" content="Conoce la historia, misión, visión, valores y objetivos de SUKITO Tecnologic y el proyecto SAT Machala SUKITO.">
+  <meta property="og:title" content="Sobre Nosotros | SUKITO Tecnologic">
+  <meta property="og:description" content="Tecnología accesible para prevenir inundaciones en el canal de Machala.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="Logotipo de SUKITO Tecnologic" class="brand-logo" loading="lazy">
+        <span>SUKITO Tecnologic <small>SAT Machala SUKITO</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html" class="active">Nosotros</a></li>
+          <li><a href="producto.html">Producto</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="simulacion.html">Simulación</a></li>
+          <li><a href="monitoreo.html">Monitoreo</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="codigo.html">Código</a></li>
+          <li><a href="resultados.html">Resultados</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Identidad Corporativa</span>
+        <h1>Sobre nosotros y el proyecto</h1>
+        <p>SUKITO Tecnologic nace en Machala con el propósito de crear soluciones de electrónica, IoT y energía renovable orientadas a la prevención de riesgos hídricos.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2">
+          <article class="card reveal">
+            <h3>Historia de SUKITO Tecnologic</h3>
+            <p>Somos un equipo multidisciplinario de ocho integrantes comprometidos con el desarrollo tecnológico local. Ante las constantes afectaciones provocadas por las lluvias intensas en la provincia de El Oro, diseñamos <strong>SAT Machala SUKITO</strong>: una propuesta práctica, replicable y de bajo costo que integra monitoreo ambiental, energía solar y aprovechamiento del agua.</p>
+          </article>
+          <article class="card reveal">
+            <h3>El problema que abordamos</h3>
+            <p>Durante la época lluviosa, el canal de Machala presenta crecidas súbitas con riesgo de desbordamiento que afectan viviendas, vías y cultivos cercanos. Actualmente existe una falta de sistemas de monitoreo continuo y accesible que permitan anticipar el peligro y alertar a la población a tiempo.</p>
+          </article>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:1.5rem;">
+          <article class="card reveal">
+            <h3>Misión</h3>
+            <p>Desarrollar sistemas tecnológicos autosustentables y accesibles que protejan a las comunidades frente a inundaciones y fomenten el uso responsable del agua.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Visión</h3>
+            <p>Consolidarnos como un referente regional en soluciones de alerta temprana IoT y eficiencia hídrica para canales urbanos y zonas productivas del Ecuador.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Valores</h3>
+            <ul>
+              <li>Prevención y compromiso comunitario.</li>
+              <li>Sostenibilidad energética y ambiental.</li>
+              <li>Innovación práctica y de bajo costo.</li>
+              <li>Transparencia en los datos en tiempo real.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal">Objetivos del proyecto</h2>
+        <div class="grid grid-2" style="margin-top:1.5rem;">
+          <article class="card reveal">
+            <h3>Objetivo general</h3>
+            <p>Diseñar e implementar un Sistema de Alerta Temprana (SAT) autosustentable basado en ESP32 para monitorear en tiempo real el nivel del agua en el canal de Machala, emitir alertas locales y remotas ante riesgo de desbordamiento y reutilizar el agua captada en un sistema de riego automatizado.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Objetivos específicos</h3>
+            <ul>
+              <li>Medir sin contacto la altura del agua mediante un sensor ultrasónico y clasificar el estado en Normal, Precaución y Peligro.</li>
+              <li>Garantizar la autonomía energética del prototipo con un panel solar, batería de litio 18650, módulo de carga USB tipo C y elevador de voltaje.</li>
+              <li>Transmitir las lecturas por WiFi hacia Firebase Realtime Database para su consulta pública en la web.</li>
+              <li>Integrar un módulo de filtrado, almacenamiento y riego activado por sensor de humedad del suelo y relé.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/logo.png" alt="Logo SUKITO Tecnologic" class="footer-logo-img" loading="lazy">
+            <strong>SUKITO Tecnologic</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="simulacion.html">Simulación</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="proceso.html">Proceso</a></li>
+            <li><a href="codigo.html">Código</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Ubicación</strong>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Machala, El Oro, Ecuador</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUKITO Tecnologic. Todos los derechos reservados.</span>
+        <span>SAT Machala SUKITO — Sistema de Alerta Temprana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

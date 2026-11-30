@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro Producto | SAT Machala SUKITO</title>
+  <meta name="description" content="Especificaciones técnicas, componentes, ventajas y galería del prototipo terminado SAT Machala SUKITO.">
+  <meta property="og:title" content="Nuestro Producto | SAT Machala SUKITO">
+  <meta property="og:description" content="Sistema de Alerta Temprana autosustentable con monitoreo remoto y riego inteligente.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="Logotipo de SUKITO Tecnologic" class="brand-logo" loading="lazy">
+        <span>SUKITO Tecnologic <small>SAT Machala SUKITO</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="producto.html" class="active">Producto</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="simulacion.html">Simulación</a></li>
+          <li><a href="monitoreo.html">Monitoreo</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="codigo.html">Código</a></li>
+          <li><a href="resultados.html">Resultados</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Ficha de Producto</span>
+        <h1>SAT Machala SUKITO</h1>
+        <p>Un sistema compacto, autónomo y conectado que vigila el nivel del canal las 24 horas y convierte el agua captada en recurso útil para riego.</p>
+      </div>
+    </section>
+
+    <!-- Ventajas -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Ventajas competitivas</h2>
+        <p class="section-subtitle reveal">Cuatro razones clave por las que SAT Machala SUKITO es viable para entornos urbanos y agrícolas.</p>
+        <div class="grid grid-4">
+          <article class="card reveal">
+            <h3>Autosustentable</h3>
+            <p>Opera con energía solar y respaldo de batería de litio 18650, eliminando la dependencia del tendido eléctrico.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Bajo costo</h3>
+            <p>Construido con componentes electrónicos comerciales y de fácil reposición en el mercado local.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Reutiliza el agua</h3>
+            <p>Filtra sedimentos del agua captada y la distribuye automáticamente cuando el suelo requiere humedad.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Monitoreo remoto</h3>
+            <p>Envía las mediciones por WiFi a la nube para consulta en tiempo real desde celulares o computadoras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Especificaciones técnicas -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal">Especificaciones técnicas y componentes</h2>
+        <p class="section-subtitle reveal">Listado completo del hardware integrado en el prototipo.</p>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Cantidad</th>
+                <th>Función dentro del sistema</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Microcontrolador ESP32</td><td>1</td><td>Unidad central de procesamiento, control lógico y comunicación WiFi.</td></tr>
+              <tr><td>Sensor ultrasónico</td><td>1</td><td>Medición sin contacto de la altura/nivel de la lámina de agua del canal (cm).</td></tr>
+              <tr><td>Sensor de humedad del suelo</td><td>1</td><td>Detecta el porcentaje de humedad del terreno para gestionar el riego (%).</td></tr>
+              <tr><td>Módulo relé</td><td>1</td><td>Conmuta de forma segura el encendido y apagado de la bomba de agua.</td></tr>
+              <tr><td>Bomba de agua pequeña</td><td>1</td><td>Impulsa el agua filtrada desde el depósito hacia el sistema de riego.</td></tr>
+              <tr><td>Zumbador (buzzer)</td><td>1</td><td>Emite la alerta sonora local cuando se superan los umbrales de peligro.</td></tr>
+              <tr><td>Pantalla LED pequeña</td><td>1</td><td>Muestra localmente el estado del canal, nivel del agua y alertas.</td></tr>
+              <tr><td>Panel solar</td><td>1</td><td>Capta la radiación solar para alimentar el subsistema energético.</td></tr>
+              <tr><td>Módulo de carga USB tipo C</td><td>1</td><td>Gestiona la carga segura de la batería de litio 18650.</td></tr>
+              <tr><td>Batería recargable de litio 18650</td><td>1</td><td>Almacena la energía para funcionamiento continuo día y noche.</td></tr>
+              <tr><td>Elevador de voltaje (step-up)</td><td>1</td><td>Entrega la tensión estable requerida por el ESP32 y los periféricos.</td></tr>
+              <tr><td>Protoboard pequeño</td><td>1</td><td>Interconexión ordenada de los circuitos y sensores del prototipo.</td></tr>
+              <tr><td>Manguera de agua</td><td>1 juego</td><td>Conduce el agua filtrada desde la bomba hasta el punto de riego.</td></tr>
+              <tr><td>Depósito con filtro</td><td>1</td><td>Retiene sedimentos e impurezas y almacena el agua captada.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería del prototipo terminado -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Galería del prototipo terminado</h2>
+        <p class="section-subtitle reveal">Haz clic en cualquier fotografía para verla ampliada.</p>
+        <div class="grid grid-2">
+          <figure class="gallery-item reveal">
+            <img src="assets/img/prototipo-1.jpg" alt="Vista frontal del prototipo SAT Machala SUKITO" class="zoomable" loading="lazy">
+            <figcaption class="gallery-caption">Vista general del prototipo terminado.</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="assets/img/prototipo-2.jpg" alt="Detalle del subsistema de monitoreo y pantalla LED" class="zoomable" loading="lazy">
+            <figcaption class="gallery-caption">Subsistema de monitoreo, ESP32 y alertas locales.</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="assets/img/prototipo-3.jpg" alt="Panel solar y etapa de alimentación fotovoltaica" class="zoomable" loading="lazy">
+            <figcaption class="gallery-caption">Etapa de energía solar, batería 18650 y elevador step-up.</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="assets/img/prototipo-4.jpg" alt="Depósito con filtro, bomba y manguera de riego" class="zoomable" loading="lazy">
+            <figcaption class="gallery-caption">Subsistema de captación, filtrado y riego automatizado.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Visor ampliado -->
+  <div id="lightbox-modal" class="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de imagen">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+      <img class="lightbox-img" src="" alt="">
+      <p class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/logo.png" alt="Logo SUKITO Tecnologic" class="footer-logo-img" loading="lazy">
+            <strong>SUKITO Tecnologic</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="simulacion.html">Simulación</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="proceso.html">Proceso</a></li>
+            <li><a href="codigo.html">Código</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Ubicación</strong>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Machala, El Oro, Ecuador</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUKITO Tecnologic. Todos los derechos reservados.</span>
+        <span>SAT Machala SUKITO — Sistema de Alerta Temprana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulación del Proyecto | SAT Machala SUKITO</title>
+  <meta name="description" content="Simulación interactiva en Wokwi del circuito electrónico con ESP32 para SAT Machala SUKITO.">
+  <meta property="og:title" content="Simulación del Proyecto | SAT Machala SUKITO">
+  <meta property="og:description" content="Prueba y explora el comportamiento simulado del sistema de alerta temprana.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="Logotipo de SUKITO Tecnologic" class="brand-logo" loading="lazy">
+        <span>SUKITO Tecnologic <small>SAT Machala SUKITO</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="producto.html">Producto</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="simulacion.html" class="active">Simulación</a></li>
+          <li><a href="monitoreo.html">Monitoreo</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="codigo.html">Código</a></li>
+          <li><a href="resultados.html">Resultados</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Entorno Virtual</span>
+        <h1>Simulación del proyecto</h1>
+        <p>Antes de ensamblar el prototipo físico, validamos las conexiones, los umbrales de alerta y la lógica del ESP32 en Wokwi.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Simulador interactivo (Wokwi)</h2>
+        <p class="section-subtitle reveal">Interactúa con el sensor ultrasónico y la lectura de humedad para observar la respuesta de las alertas y el relé.</p>
+
+        <div class="embed-box reveal">
+          <!-- PEGAR ENLACE AQUÍ: simulación Wokwi (reemplaza about:blank en el atributo src) -->
+          <iframe src="about:blank" title="Simulación en Wokwi de SAT Machala SUKITO" loading="lazy" allowfullscreen></iframe>
+          <div class="embed-placeholder">
+            <strong style="color:var(--text-primary);margin-bottom:0.4rem;">Simulación Wokwi pendiente de enlace</strong>
+            <p style="font-size:0.88rem;max-width:460px;">Cuando agregues la URL de inserción de Wokwi en el atributo <code>src</code> del <code>&lt;iframe&gt;</code>, elimina este bloque <code>.embed-placeholder</code>.</p>
+          </div>
+        </div>
+
+        <div class="btn-group reveal">
+          <!-- PEGAR ENLACE AQUÍ: simulación Wokwi -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir simulación en Wokwi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:center;">
+          <div class="card reveal" style="padding:1rem;">
+            <img src="assets/img/simulacion.png" alt="Captura del circuito simulado de SAT Machala SUKITO en Wokwi" style="border-radius:8px;" loading="lazy">
+          </div>
+          <div class="reveal">
+            <h2 class="section-title">Comportamiento simulado</h2>
+            <p style="color:var(--text-secondary);margin-bottom:1rem;">La simulación reproduce el funcionamiento integral del microcontrolador ESP32 frente a cambios de nivel del agua y humedad del terreno:</p>
+            <ul style="color:var(--text-secondary);line-height:1.8;">
+              <li><strong>Nivel Normal:</strong> la distancia medida por el sensor ultrasónico indica un caudal seguro; el zumbador permanece apagado y la pantalla LED muestra estado estable.</li>
+              <li><strong>Nivel Precaución:</strong> al elevarse la lámina de agua, se actualiza el indicador visual en pantalla y se notifica la variación.</li>
+              <li><strong>Nivel Peligro:</strong> al superar el umbral crítico, se activa el zumbador de alerta sonora y se reporta estado de emergencia.</li>
+              <li><strong>Control de riego:</strong> cuando la humedad del suelo cae por debajo del umbral configurado, el ESP32 acciona el módulo relé para encender la bomba.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/logo.png" alt="Logo SUKITO Tecnologic" class="footer-logo-img" loading="lazy">
+            <strong>SUKITO Tecnologic</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="simulacion.html">Simulación</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="proceso.html">Proceso</a></li>
+            <li><a href="codigo.html">Código</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Ubicación</strong>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Machala, El Oro, Ecuador</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUKITO Tecnologic. Todos los derechos reservados.</span>
+        <span>SAT Machala SUKITO — Sistema de Alerta Temprana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

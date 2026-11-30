@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desarrollo Tecnológico y Código | SAT Machala SUKITO</title>
+  <meta name="description" content="Algoritmo en PSeInt, implementación en Java y código fuente del ESP32 para SAT Machala SUKITO.">
+  <meta property="og:title" content="Desarrollo Tecnológico y Código | SAT Machala SUKITO">
+  <meta property="og:description" content="Lógica de alerta temprana y riego automatizado en PSeInt, Java y C++ para ESP32.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="Logotipo de SUKITO Tecnologic" class="brand-logo" loading="lazy">
+        <span>SUKITO Tecnologic <small>SAT Machala SUKITO</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="producto.html">Producto</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="simulacion.html">Simulación</a></li>
+          <li><a href="monitoreo.html">Monitoreo</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="codigo.html" class="active">Código</a></li>
+          <li><a href="resultados.html">Resultados</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Software y Firmware</span>
+        <h1>Desarrollo tecnológico y código</h1>
+        <p>Evolución lógica del sistema desde el pseudocódigo en PSeInt y la validación en Java hasta el firmware del ESP32.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Bloque 1: PSeInt -->
+        <article class="code-block reveal">
+          <div class="code-header">
+            <h3>1. PSeInt — Algoritmo de decisión de alerta y riego</h3>
+            <!-- PEGAR ENLACE AQUÍ: repositorio GitHub (PSeInt) -->
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ver en GitHub</a>
+          </div>
+          <p class="code-desc">Define la lógica base del sistema: evalúa la altura del agua en el canal para clasificar la alerta y decide la activación de la bomba según el porcentaje de humedad del suelo.</p>
+<pre><code class="language-clike">Algoritmo SAT_Machala_SUKITO
+    Definir nivelAgua, humedadSuelo Como Real
+    Definir nivelAlerta, estadoBomba Como Cadena
+
+    Escribir "Ingrese nivel del agua del canal (cm):"
+    Leer nivelAgua
+    Escribir "Ingrese humedad del suelo (%):"
+    Leer humedadSuelo
+
+    // Evaluación de alerta temprana
+    Si nivelAgua >= 80 Entonces
+        nivelAlerta <- "Peligro"
+        Escribir "ALERTA SONORA Y VISUAL ACTIVADA"
+    SiNo
+        Si nivelAgua >= 50 Entonces
+            nivelAlerta <- "Precaución"
+        SiNo
+            nivelAlerta <- "Normal"
+        FinSi
+    FinSi
+
+    // Control de bomba de riego
+    Si humedadSuelo < 40 Entonces
+        estadoBomba <- "Encendida"
+    SiNo
+        estadoBomba <- "Apagada"
+    FinSi
+
+    Escribir "Nivel de alerta: ", nivelAlerta
+    Escribir "Bomba de riego: ", estadoBomba
+FinAlgoritmo</code></pre>
+        </article>
+
+        <!-- Bloque 2: Java -->
+        <article class="code-block reveal">
+          <div class="code-header">
+            <h3>2. Java — Réplica de la lógica de control</h3>
+            <!-- PEGAR ENLACE AQUÍ: repositorio GitHub (Java) -->
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ver en GitHub</a>
+          </div>
+          <p class="code-desc">Programa orientado a objetos en Java que replica la clasificación de alertas y el control del relé de riego para pruebas de escritorio.</p>
+<pre><code class="language-java">public class SatMachalaSukito {
+
+    public static String evaluarAlerta(double nivelAguaCm) {
+        if (nivelAguaCm >= 80.0) {
+            return "Peligro";
+        } else if (nivelAguaCm >= 50.0) {
+            return "Precaución";
+        }
+        return "Normal";
+    }
+
+    public static String evaluarBomba(double humedadSuelo) {
+        return (humedadSuelo < 40.0) ? "Encendida" : "Apagada";
+    }
+
+    public static void main(String[] args) {
+        double nivelAgua = 62.5;
+        double humedad = 32.0;
+
+        String alerta = evaluarAlerta(nivelAgua);
+        String bomba = evaluarBomba(humedad);
+
+        System.out.println("SAT Machala SUKITO");
+        System.out.println("Nivel del agua: " + nivelAgua + " cm -> " + alerta);
+        System.out.println("Humedad del suelo: " + humedad + "% -> Bomba: " + bomba);
+    }
+}</code></pre>
+        </article>
+
+        <!-- Bloque 3: Electrónica / ESP32 -->
+        <article class="code-block reveal">
+          <div class="code-header">
+            <h3>3. Electrónica — Código del microcontrolador ESP32 (C++ / Arduino)</h3>
+            <!-- PEGAR ENLACE AQUÍ: repositorio GitHub (ESP32) -->
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ver en GitHub</a>
+          </div>
+          <p class="code-desc">Firmware del ESP32 que lee el sensor ultrasónico y el sensor de humedad, controla el zumbador y el relé de la bomba, y envía los datos cada 10 segundos a Firebase Realtime Database usando el timestamp del servidor.</p>
+<pre><code class="language-cpp">#include &lt;WiFi.h&gt;
+#include &lt;HTTPClient.h&gt;
+
+// Credenciales WiFi y Firebase (completar en entorno local)
+const char* WIFI_SSID = "TU_RED_WIFI";
+const char* WIFI_PASS = "TU_CLAVE_WIFI";
+const String FIREBASE_URL = "https://TU-PROYECTO-default-rtdb.firebaseio.com";
+
+const int PIN_TRIG = 5;
+const int PIN_ECHO = 18;
+const int PIN_HUMEDAD = 34;
+const int PIN_BUZZER = 19;
+const int PIN_RELE = 23;
+
+const float ALTURA_CANAL_CM = 100.0;
+
+float leerNivelAguaCm() {
+  digitalWrite(PIN_TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(PIN_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(PIN_TRIG, LOW);
+
+  long duracion = pulseIn(PIN_ECHO, HIGH, 30000);
+  float distancia = (duracion * 0.0343) / 2.0;
+  float nivel = ALTURA_CANAL_CM - distancia;
+  return (nivel < 0) ? 0 : nivel;
+}
+
+int leerHumedadPorcentaje() {
+  int lectura = analogRead(PIN_HUMEDAD);
+  return constrain(map(lectura, 4095, 1200, 0, 100), 0, 100);
+}
+
+void enviarAFirebase(float nivel, int humedad, String alerta, String bomba) {
+  if (WiFi.status() != WL_CONNECTED) return;
+
+  HTTPClient http;
+  String payload = "{\"nivel_agua_cm\":" + String(nivel, 1) +
+                   ",\"humedad_suelo\":" + String(humedad) +
+                   ",\"nivel_alerta\":\"" + alerta + "\"" +
+                   ",\"estado_bomba\":\"" + bomba + "\"" +
+                   ",\"timestamp\":{\".sv\":\"timestamp\"}}";
+
+  // Actualiza lectura actual
+  http.begin(FIREBASE_URL + "/lecturas/actual.json");
+  http.addHeader("Content-Type", "application/json");
+  http.PUT(payload);
+  http.end();
+
+  // Agrega al historial
+  http.begin(FIREBASE_URL + "/lecturas/historial.json");
+  http.addHeader("Content-Type", "application/json");
+  http.POST(payload);
+  http.end();
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_RELE, OUTPUT);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+  }
+}
+
+void loop() {
+  float nivelAgua = leerNivelAguaCm();
+  int humedad = leerHumedadPorcentaje();
+
+  String alerta = "Normal";
+  if (nivelAgua >= 80.0) {
+    alerta = "Peligro";
+    digitalWrite(PIN_BUZZER, HIGH);
+  } else if (nivelAgua >= 50.0) {
+    alerta = "Precaución";
+    digitalWrite(PIN_BUZZER, LOW);
+  } else {
+    digitalWrite(PIN_BUZZER, LOW);
+  }
+
+  String bomba = (humedad < 40) ? "Encendida" : "Apagada";
+  digitalWrite(PIN_RELE, (bomba == "Encendida") ? HIGH : LOW);
+
+  enviarAFirebase(nivelAgua, humedad, alerta, bomba);
+  delay(10000); // Envío cada 10 segundos
+}</code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/logo.png" alt="Logo SUKITO Tecnologic" class="footer-logo-img" loading="lazy">
+            <strong>SUKITO Tecnologic</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="simulacion.html">Simulación</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="proceso.html">Proceso</a></li>
+            <li><a href="codigo.html">Código</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Ubicación</strong>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Machala, El Oro, Ecuador</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUKITO Tecnologic. Todos los derechos reservados.</span>
+        <span>SAT Machala SUKITO — Sistema de Alerta Temprana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-cpp.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-java.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

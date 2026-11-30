@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proceso de Desarrollo | SAT Machala SUKITO</title>
+  <meta name="description" content="Línea de tiempo fotográfica del desarrollo de SAT Machala SUKITO: investigación, diseño, simulación, programación, construcción y pruebas.">
+  <meta property="og:title" content="Proceso de Desarrollo | SAT Machala SUKITO">
+  <meta property="og:description" content="Bitácora visual de cada fase constructiva del prototipo.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="Logotipo de SUKITO Tecnologic" class="brand-logo" loading="lazy">
+        <span>SUKITO Tecnologic <small>SAT Machala SUKITO</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="producto.html">Producto</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="simulacion.html">Simulación</a></li>
+          <li><a href="monitoreo.html">Monitoreo</a></li>
+          <li><a href="proceso.html" class="active">Proceso</a></li>
+          <li><a href="codigo.html">Código</a></li>
+          <li><a href="resultados.html">Resultados</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Bitácora de Ingeniería</span>
+        <h1>Proceso de desarrollo</h1>
+        <p>Recorrido cronológico por cada etapa de creación del prototipo. Haz clic en cualquier fotografía para ampliarla.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card">
+              <h3>1. Investigación</h3>
+              <p style="color:var(--text-secondary);">Análisis de la problemática de desbordamientos en el canal de Machala, estudio de sensores adecuados y selección del microcontrolador ESP32 por su conectividad WiFi integrada.</p>
+              <div class="timeline-photos">
+                <img src="assets/img/proceso-1.jpg" alt="Etapa 1: Investigación y análisis del problema" class="zoomable" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card">
+              <h3>2. Diseño</h3>
+              <p style="color:var(--text-secondary);">Definición de los tres subsistemas, esquemático eléctrico, dimensionamiento de la etapa fotovoltaica (panel solar, batería 18650 y elevador step-up) y estructura del depósito con filtro.</p>
+              <div class="timeline-photos">
+                <img src="assets/img/proceso-2.jpg" alt="Etapa 2: Diseño eléctrico y mecánico del sistema" class="zoomable" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card">
+              <h3>3. Simulación</h3>
+              <p style="color:var(--text-secondary);">Pruebas virtuales en Wokwi para verificar el cableado de pines del ESP32, la lectura del sensor ultrasónico, el disparo del zumbador y la conmutación del relé.</p>
+              <div class="timeline-photos">
+                <img src="assets/img/proceso-3.jpg" alt="Etapa 3: Validación del circuito mediante simulación" class="zoomable" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card">
+              <h3>4. Programación</h3>
+              <p style="color:var(--text-secondary);">Desarrollo del algoritmo en PSeInt, réplica lógica en Java, firmware final del ESP32 con envío HTTPS a Firebase y construcción de esta interfaz web responsiva.</p>
+              <div class="timeline-photos">
+                <img src="assets/img/proceso-4.jpg" alt="Etapa 4: Programación del ESP32 y lógica de control" class="zoomable" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card">
+              <h3>5. Construcción y ensamblaje</h3>
+              <p style="color:var(--text-secondary);">Montaje físico en protoboard, integración del panel solar, módulo de carga USB tipo C, depósito con filtro, bomba de agua y mangueras de riego.</p>
+              <div class="timeline-photos two-cols">
+                <img src="assets/img/proceso-5.jpg" alt="Etapa 5: Ensamblaje electrónico en protoboard" class="zoomable" loading="lazy">
+                <img src="assets/img/proceso-6.jpg" alt="Etapa 5: Integración del sistema hidráulico y filtro" class="zoomable" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card">
+              <h3>6. Pruebas y ajustes</h3>
+              <p style="color:var(--text-secondary);">Calibración de los umbrales de altura del agua y humedad del suelo, verificación de alertas sonoras/visuales y pruebas de transmisión continua en tiempo real.</p>
+              <div class="timeline-photos two-cols">
+                <img src="assets/img/proceso-7.jpg" alt="Etapa 6: Pruebas de calibración de sensores" class="zoomable" loading="lazy">
+                <img src="assets/img/proceso-8.jpg" alt="Etapa 6: Ajustes finales y pruebas de funcionamiento" class="zoomable" loading="lazy">
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox-modal" class="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de fotografía">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+      <img class="lightbox-img" src="" alt="">
+      <p class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/logo.png" alt="Logo SUKITO Tecnologic" class="footer-logo-img" loading="lazy">
+            <strong>SUKITO Tecnologic</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="simulacion.html">Simulación</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="proceso.html">Proceso</a></li>
+            <li><a href="codigo.html">Código</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Ubicación</strong>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Machala, El Oro, Ecuador</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUKITO Tecnologic. Todos los derechos reservados.</span>
+        <span>SAT Machala SUKITO — Sistema de Alerta Temprana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

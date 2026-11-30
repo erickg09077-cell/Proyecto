@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoreo en Tiempo Real | SAT Machala SUKITO</title>
+  <meta name="description" content="Panel de monitoreo en tiempo real conectado a Firebase Realtime Database con los datos del prototipo físico SAT Machala SUKITO.">
+  <meta property="og:title" content="Monitoreo en Tiempo Real | SAT Machala SUKITO">
+  <meta property="og:description" content="Nivel del agua, humedad del suelo, estado de alerta y bomba de riego en vivo.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="Logotipo de SUKITO Tecnologic" class="brand-logo" loading="lazy">
+        <span>SUKITO Tecnologic <small>SAT Machala SUKITO</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="producto.html">Producto</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="simulacion.html">Simulación</a></li>
+          <li><a href="monitoreo.html" class="active">Monitoreo</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="codigo.html">Código</a></li>
+          <li><a href="resultados.html">Resultados</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Telemetría IoT en Vivo</span>
+        <h1>Monitoreo y datos en tiempo real</h1>
+        <p>Este panel muestra exclusivamente las lecturas reales enviadas por el prototipo físico (ESP32) a Firebase Realtime Database.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Barra de estado -->
+        <div class="status-bar">
+          <div>
+            <span style="font-size:0.84rem;color:var(--text-secondary);display:block;margin-bottom:0.25rem;">Estado del prototipo</span>
+            <span id="estado-conexion" class="status-pill status-offline">
+              <span class="status-dot"></span>
+              <span id="texto-conexion">Desconectado</span>
+            </span>
+          </div>
+          <div>
+            <span style="font-size:0.84rem;color:var(--text-secondary);display:block;margin-bottom:0.25rem;">Última actualización</span>
+            <strong id="ultima-actualizacion">Sin datos del prototipo</strong>
+          </div>
+        </div>
+
+        <!-- Tarjetas de lectura actual -->
+        <div class="grid grid-4">
+          <div class="metric-card">
+            <p class="metric-label">Nivel del agua del canal</p>
+            <p id="valor-nivel-agua" class="metric-value">Sin datos del prototipo</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Humedad del suelo</p>
+            <p id="valor-humedad" class="metric-value">Sin datos del prototipo</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Nivel de alerta</p>
+            <div id="valor-alerta" style="margin-top:0.35rem;">
+              <span class="badge-status badge-neutral">Sin datos del prototipo</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Bomba de riego</p>
+            <p id="valor-bomba" class="metric-value">Sin datos del prototipo</p>
+          </div>
+        </div>
+
+        <!-- Gráfico -->
+        <div class="chart-card">
+          <h2 class="section-title" style="font-size:1.25rem;margin-bottom:1rem;">Evolución de lecturas (últimos 20 registros)</h2>
+          <div class="chart-container">
+            <canvas id="grafico-lecturas" aria-label="Gráfico de nivel del agua y humedad del suelo"></canvas>
+          </div>
+        </div>
+
+        <!-- Tabla de historial -->
+        <div style="margin-top:2rem;">
+          <h2 class="section-title" style="font-size:1.25rem;margin-bottom:1rem;">Historial reciente (últimas 20 lecturas)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha y hora</th>
+                  <th>Nivel del agua</th>
+                  <th>Humedad del suelo</th>
+                  <th>Nivel de alerta</th>
+                  <th>Estado de la bomba</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-historial-body">
+                <tr>
+                  <td colspan="5" style="text-align:center;color:var(--text-secondary);">Sin datos del prototipo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explicación de la comunicación -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="card reveal">
+          <h3>Mecanismo de comunicación en tiempo real</h3>
+          <p style="margin-top:0.5rem;">El microcontrolador <strong>ESP32</strong> lee periódicamente el sensor ultrasónico y el sensor de humedad del suelo, se conecta mediante <strong>WiFi</strong> y envía las mediciones cada <strong>10 segundos</strong> a <strong>Firebase Realtime Database</strong> por medio de peticiones seguras <strong>HTTPS</strong>, registrando la marca de tiempo oficial del servidor de Firebase (<code>ServerValue.TIMESTAMP</code>).</p>
+          <p style="margin-top:0.75rem;">Esta página web utiliza el SDK de Firebase para JavaScript y permanece suscrita a las rutas <code>/lecturas/actual</code> y <code>/lecturas/historial</code>. Si la última lectura tiene menos de 30 segundos de antigüedad, el prototipo figura como <strong>Conectado</strong>; de lo contrario, cambia automáticamente a <strong>Desconectado</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/logo.png" alt="Logo SUKITO Tecnologic" class="footer-logo-img" loading="lazy">
+            <strong>SUKITO Tecnologic</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">SUKITO vigila, Machala tranquila. Energía del sol, el agua bajo control.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="simulacion.html">Simulación</a></li>
+            <li><a href="monitoreo.html">Monitoreo</a></li>
+            <li><a href="proceso.html">Proceso</a></li>
+            <li><a href="codigo.html">Código</a></li>
+            <li><a href="resultados.html">Resultados</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:0.65rem;font-size:0.9rem;">Ubicación</strong>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Machala, El Oro, Ecuador</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUKITO Tecnologic. Todos los derechos reservados.</span>
+        <span>SAT Machala SUKITO — Sistema de Alerta Temprana</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chart.js y Firebase SDK (compat) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js" defer></script>
+  <script src="js/firebase-config.js" defer></script>
+  <script src="js/monitoreo.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
