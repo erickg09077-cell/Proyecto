@@ -1,0 +1,191 @@
+// Función 1
+Función es_valido <- ValidarLectura(nivel)
+	Definir es_valido Como Lógico
+	Si nivel>=0.0 Y nivel<=500.0 Entonces
+		es_valido <- Verdadero
+	SiNo
+		es_valido <- Falso
+	FinSi
+FinFunción
+
+// Función 2
+Función estado_riesgo <- ClasificarRiesgo(nivel)
+	Definir estado_riesgo Como Cadena
+	Si nivel<100.0 Entonces
+		estado_riesgo <- 'NORMAL'
+	SiNo
+		Si nivel>=100.0 Y nivel<200.0 Entonces
+			estado_riesgo <- 'PRECAUCIÓN'
+		SiNo
+			Si nivel>=200.0 Y nivel<350.0 Entonces
+				estado_riesgo <- 'ALERTA'
+			SiNo
+				estado_riesgo <- 'CRÍTICO'
+			FinSi
+		FinSi
+	FinSi
+FinFunción
+
+// Subproceso 1
+Función MostrarMenu
+	Escribir '=================================================='
+	Escribir '    SISTEMA DE ALERTA TEMPRANA - SAT-MACHALA       '
+	Escribir '=================================================='
+	Escribir '1. Registrar lecturas del nivel del agua por zona'
+	Escribir '2. Consultar el estado de una zona'
+	Escribir '3. Visualizar el estado general de las zonas'
+	Escribir '4. Identificar zonas en alerta o condición crítica'
+	Escribir '5. Consultar el historial de lecturas'
+	Escribir '6. Mostrar estadísticas y resumen de alertas'
+	Escribir '7. Finalizar el programa'
+	Escribir '--------------------------------------------------'
+	Escribir 'Seleccione una opción (1-7): 'Sin Saltar
+FinFunción
+
+// Subproceso 2
+Función MostrarEstadoGeneral(nombres_zonas,estados_zonas)
+	Definir i Como Entero
+	Escribir ''
+	Escribir '=================================================='
+	Escribir '      ESTADO GENERAL DE LAS ZONAS DE MACHALA      '
+	Escribir '=================================================='
+	Escribir 'ID | Nombre de la Zona / Canal       | Estado Actual'
+	Escribir '--------------------------------------------------'
+	Para i<-1 Hasta 4 Hacer
+		Escribir i, '  | ', nombres_zonas[i], '          | ', estados_zonas[i]
+	FinPara
+	Escribir '=================================================='
+	Escribir ''
+FinFunción
+
+Algoritmo SAT_Machala_Principal
+	Definir zonas Como Cadena
+	Dimensionar zonas(5)
+	Definir estados Como Cadena
+	Dimensionar estados(5)
+	Definir historial Como Real
+	Dimensionar historial(4,5)
+	Definir opcion, id_zona, i, j, contador_alertas Como Entero
+	Definir lectura_actual, total_nivel, promedio_nivel Como Real
+	Definir validacion_ok Como Lógico
+	Definir estado_actual Como Cadena
+	zonas[1] <- 'Puerto Bolívar       '
+	zonas[2] <- 'Las Brisas           '
+	zonas[3] <- 'Urseza y Vergeles     '
+	zonas[4] <- 'El Coco              '
+	Para i<-1 Hasta 4 Hacer
+		estados[i] <- 'NORMAL'
+		Para j<-1 Hasta 3 Hacer
+			historial[j,i]<-50.0
+		FinPara
+	FinPara
+	contador_alertas <- 0
+	Mientras  NO (opcion=7) Hacer
+		MostrarMenu()
+		Leer opcion
+		Según opcion Hacer
+			1:
+				Escribir ''
+				Escribir '--- REGISTRO DE LECTURAS DEL NIVEL DEL AGUA ---'
+				Escribir 'Zona 1: Puerto Bolivar'
+				Escribir 'Zona 2: Las Brisas'
+				Escribir 'Zona 3: Urseza y Vergeles'
+				Escribir 'Zona 4: El Coco'
+				Escribir 'Ingrese el ID de la zona a registrar (1 al 4): '
+				Leer id_zona
+				Si id_zona>=1 Y id_zona<=4 Entonces
+					Repetir
+						Escribir 'Ingrese el nivel actual del agua en cm (Escala 0.0 a 500.0): '
+						Leer lectura_actual
+						validacion_ok <- ValidarLectura(lectura_actual)
+						Si  NO validacion_ok Entonces
+							Escribir '[ERROR] Valor fuera de rango. Intente nuevamente.'
+						FinSi
+					Hasta Que validacion_ok
+					estado_actual <- ClasificarRiesgo(lectura_actual)
+					estados[id_zona] <- estado_actual
+					historial[1,id_zona]<-historial[2,id_zona]
+					historial[2,id_zona]<-historial[3,id_zona]
+					historial[3,id_zona]<-lectura_actual
+					Escribir '[ÉXITO] Lectura registrada correctamente para ', zonas[id_zona]
+					Escribir 'Estado clasificado: ', estado_actual
+					Si estado_actual='ALERTA' O estado_actual='CRÍTICO' Entonces
+						contador_alertas <- contador_alertas+1
+						Escribir '[ALERTA TEMPRANA] ¡Atención! Nivel de riesgo detectado en ', zonas[id_zona]
+					FinSi
+				SiNo
+					Escribir '[ERROR] ID de zona inválido.'
+				FinSi
+				Escribir ''
+			2:
+				Escribir ''
+				Escribir '--- CONSULTAR ESTADO DE UNA ZONA ---'
+				Escribir 'Zona 1: Puerto Bolivar'
+				Escribir 'Zona 2: Las Brisas'
+				Escribir 'Zona 3: Urseza y Vergeles'
+				Escribir 'Zona 4: El Coco'
+				Escribir 'Ingrese el ID de la zona a consultar (1 al 4): '
+				Leer id_zona
+				Si id_zona>=1 Y id_zona<=4 Entonces
+					Escribir '--------------------------------------------------'
+					Escribir 'Zona: ', zonas[id_zona]
+					Escribir 'Estado Actual: ', estados[id_zona]
+					Escribir 'Última lectura registrada: ', historial[3,id_zona], ' cm'
+					Escribir '--------------------------------------------------'
+				SiNo
+					Escribir '[AVISO] La zona ingresada no se encuentra registrada en el sistema.'
+				FinSi
+				Escribir ''
+			3:
+				MostrarEstadoGeneral(zonas,estados)
+			4:
+				Escribir ''
+				Escribir '--- ZONAS EN ALERTA O CONDICIÓN CRÍTICA ---'
+				Escribir 'Zonas monitoreadas que requieren atención inmediata:'
+				Escribir '--------------------------------------------------'
+				Para i<-1 Hasta 4 Hacer
+					Si estados[i]='ALERTA' O estados[i]='CRÍTICO' Entonces
+						Escribir '-> Zona ID ', i, ': ', zonas[i], ' [Estado: ', estados[i], ']'
+					FinSi
+				FinPara
+				Escribir 'Total de incidencias críticas detectadas: ', contador_alertas
+				Escribir '--------------------------------------------------'
+				Escribir ''
+			5:
+				Escribir ''
+				Escribir '--- HISTORIAL DE LECTURAS (MATRIZ) ---'
+				Escribir 'Momento  | Puerto B. | Las Brisas | Urseza | El Coco'
+				Escribir '--------------------------------------------------'
+				Para j<-1 Hasta 3 Hacer
+					Escribir 'Jornada ', j, ' | ', historial[j,1], ' cm   | ', historial[j,2], ' cm    | ', historial[j,3], ' cm   | ', historial[j,4], ' cm'
+				FinPara
+				Escribir '=================================================='
+				Escribir ''
+			6:
+				Escribir ''
+				Escribir '--- ESTADÍSTICAS Y RESUMEN GENERAL ---'
+				total_nivel <- 0
+				Para i<-1 Hasta 4 Hacer
+					total_nivel <- total_nivel+historial[3,i]
+				FinPara
+				promedio_nivel <- total_nivel/4
+				Escribir 'Promedio general de nivel de agua actual: ', promedio_nivel, ' cm'
+				Escribir 'Cantidad acumulada de alertas emitidas: ', contador_alertas
+				Escribir 'Estado del sistema: OPERATIVO (Conectado a Dashboard Web)'
+				Escribir '=================================================='
+				Escribir ''
+			7:
+				Escribir ''
+				Escribir 'Finalizando el sistema SAT-Machala. ¡Hasta pronto!'
+				Escribir ''
+			De Otro Modo:
+				Escribir ''
+				Escribir '[ERROR] Opción no válida. Por favor ingrese un número del 1 al 7.'
+				Escribir ''
+		FinSegún
+	FinMientras
+FinAlgoritmo
+
+Función SinTitulo
+	
+FinFunción
